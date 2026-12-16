@@ -42,7 +42,9 @@ Pré-requisitos: Docker e Docker Compose.
 
 ```bash
 # na raiz do projeto
-docker compose up --build
+docker compose up --build (o terminal se torna dedicado e apresenta os logs)
+ou
+docker compose up --build -d (para rodar o servidor em segundo plano sem os logs e o terminal fica livre)
 ```
 
 Aguarde o backend ficar `healthy` e acesse <http://localhost:8080>.
