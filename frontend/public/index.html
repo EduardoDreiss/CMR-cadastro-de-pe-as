@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AutoPeças CRM - Cadastro de peças</title>
+  <meta name="description" content="CRM didático de cadastro de peças automotivas, com frontend e backend separados, sem frameworks.">
+  <link rel="stylesheet" href="./css/style.css">
+</head>
+<body>
+  <div class="app">
+    <aside class="lateral">
+      <div class="logo">
+        <svg class="logo-icone" viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>
+        <span class="logo-texto">AutoPeças <strong>CRM</strong></span>
+      </div>
+
+      <nav aria-label="Menu principal">
+        <ul class="menu">
+          <li><a class="menu-item menu-item--ativo" href="#pecas" aria-current="page">Peças</a></li>
+          </ul>
+      </nav>
+    </aside>
+
+    <div class="principal">
+      <header class="topbar">
+        <h1>Peças automotivas</h1>
+        <div class="busca">
+          <label for="busca" class="sr-only">Buscar peças</label>
+          <input type="search" id="busca" placeholder="Buscar por código, nome, fabricante, categoria ou aplicação" autocomplete="off">
+        </div>
+      </header>
+
+      <main class="conteudo" id="pecas">
+        <div id="mensagem" class="mensagem" role="status" aria-live="polite" hidden></div>
+
+        <section class="indicadores" aria-label="Indicadores do estoque">
+      <article class="indicador ">
+        <p class="indicador-rotulo">Peças cadastradas</p>
+        <p class="indicador-valor" id="ind-total">–</p>
+      </article>
+      <article class="indicador ">
+        <p class="indicador-rotulo">Unidades em estoque</p>
+        <p class="indicador-valor" id="ind-unidades">–</p>
+      </article>
+      <article class="indicador ">
+        <p class="indicador-rotulo">Valor total em estoque</p>
+        <p class="indicador-valor" id="ind-valor">–</p>
+      </article>
+      <article class="indicador indicador--alerta">
+        <p class="indicador-rotulo">Estoque baixo ou zerado</p>
+        <p class="indicador-valor" id="ind-alertas">–</p>
+      </article>
+        </section>
+
+        <section class="cartao" aria-labelledby="titulo-formulario">
+          <h2 id="titulo-formulario">Nova peça</h2>
+
+          <form id="form-peca" class="formulario" novalidate>
+            <input type="hidden" id="peca-id" name="id">
+
+          <fieldset class="grupo-campos">
+          <legend>Identificação</legend>
+          <div class="grade">
+          <div class="campo">
+            <label for="codigo">Código (SKU)</label>
+            <input type="text" id="codigo" name="codigo" placeholder="FRE-0001" autocomplete="off" spellcheck="false" aria-describedby="erro-codigo" required>
+            <p class="erro-campo" id="erro-codigo" data-erro-de="codigo" role="alert" hidden></p>
+          </div>
+          <div class="campo campo--largo">
+            <label for="nome">Nome da peça</label>
+            <input type="text" id="nome" name="nome" placeholder="Pastilha de freio dianteira" autocomplete="off" aria-describedby="erro-nome" required>
+            <p class="erro-campo" id="erro-nome" data-erro-de="nome" role="alert" hidden></p>
+          </div>
+          <div class="campo">
+            <label for="fabricante">Fabricante</label>
+            <input type="text" id="fabricante" name="fabricante" placeholder="Bosch" autocomplete="off" aria-describedby="erro-fabricante" required>
+            <p class="erro-campo" id="erro-fabricante" data-erro-de="fabricante" role="alert" hidden></p>
+          </div>
+          <div class="campo">
+            <label for="categoria">Categoria</label>
+            <input type="text" id="categoria" name="categoria" placeholder="Freios" autocomplete="off" aria-describedby="erro-categoria" required>
+            <p class="erro-campo" id="erro-categoria" data-erro-de="categoria" role="alert" hidden></p>
+          </div>
+          </div>
+        </fieldset>
+
+        <fieldset class="grupo-campos">
+          <legend>Compatibilidade</legend>
+          <div class="grade">
+          <div class="campo campo--total">
+            <label for="aplicacao">Aplicação (veículos compatíveis)</label>
+            <input type="text" id="aplicacao" name="aplicacao" placeholder="Gol G5 1.0 2009-2013; Fox 1.0 2010-2014" autocomplete="off" aria-describedby="erro-aplicacao" required>
+            <p class="erro-campo" id="erro-aplicacao" data-erro-de="aplicacao" role="alert" hidden></p>
+          </div>
+          </div>
+        </fieldset>
+
+        <fieldset class="grupo-campos">
+          <legend>Estoque e preço</legend>
+          <div class="grade">
+          <div class="campo">
+            <label for="preco">Preço (R$)</label>
+            <input type="text" id="preco" name="preco" inputmode="decimal" placeholder="89,90" autocomplete="off" aria-describedby="erro-preco" required>
+            <p class="erro-campo" id="erro-preco" data-erro-de="preco" role="alert" hidden></p>
+          </div>
+          <div class="campo">
+            <label for="quantidade">Quantidade em estoque</label>
+            <input type="text" id="quantidade" name="quantidade" inputmode="numeric" placeholder="0" autocomplete="off" aria-describedby="erro-quantidade" required>
+            <p class="erro-campo" id="erro-quantidade" data-erro-de="quantidade" role="alert" hidden></p>
+          </div>
+          <div class="campo">
+            <label for="estoque_minimo">Estoque mínimo</label>
+            <input type="text" id="estoque_minimo" name="estoque_minimo" inputmode="numeric" placeholder="0" autocomplete="off" aria-describedby="erro-estoque_minimo" required>
+            <p class="erro-campo" id="erro-estoque_minimo" data-erro-de="estoque_minimo" role="alert" hidden></p>
+          </div>
+          <div class="campo">
+            <label for="localizacao">Localização (prateleira)</label>
+            <input type="text" id="localizacao" name="localizacao" placeholder="A-03" autocomplete="off" spellcheck="false" aria-describedby="erro-localizacao" required>
+            <p class="erro-campo" id="erro-localizacao" data-erro-de="localizacao" role="alert" hidden></p>
+          </div>
+          </div>
+        </fieldset>
+
+            <div class="acoes-formulario">
+              <button type="submit" id="botao-salvar" class="botao-primario">Cadastrar peça</button>
+              <button type="button" id="botao-cancelar" class="botao-secundario" hidden>Cancelar edição</button>
+            </div>
+          </form>
+        </section>
+
+        <section class="cartao" aria-labelledby="titulo-listagem">
+          <div class="cartao-cabecalho">
+            <h2 id="titulo-listagem">Peças cadastradas</h2>
+
+            <div class="filtro">
+              <label for="filtro-status">Status</label>
+              <select id="filtro-status">
+                <option value="">Todos</option>
+                <option value="ok">Em estoque</option>
+                <option value="baixo">Estoque baixo</option>
+                <option value="sem-estoque">Sem estoque</option>
+              </select>
+            </div>
+          </div>
+
+          <p id="contador" class="contador" aria-live="polite"></p>
+
+          <div class="tabela-rolagem">
+            <table>
+              <thead>
+                <tr>
+                  <th scope="col">Código</th>
+                  <th scope="col">Peça</th>
+                  <th scope="col">Categoria</th>
+                  <th scope="col">Aplicação</th>
+                  <th scope="col" class="col-numero">Preço (R$)</th>
+                  <th scope="col" class="col-numero">Estoque</th>
+                  <th scope="col" class="col-numero">Mín.</th>
+                  <th scope="col">Local</th>
+                  <th scope="col">Status</th>
+                  <th scope="col">Ações</th>
+                </tr>
+              </thead>
+              <tbody id="corpo-tabela"></tbody>
+            </table>
+          </div>
+
+          <p id="estado-vazio" class="estado-vazio" hidden></p>
+        </section>
+      </main>
+
+      <footer class="rodape">
+        Projeto didático: os dados informados aqui não devem ser usados em ambiente real.
+      </footer>
+    </div>
+  </div>
+
+  <script type="module" src="./js/app.js"></script>
+</body>
+</html>
